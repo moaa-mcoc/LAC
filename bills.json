@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T20:01:44.151Z",
+  "generated": "2026-12-06T20:01:04.225Z",
   "state": "MI",
   "bills": [
     {
@@ -13,7 +13,7 @@
       "committee": "Government Operations",
       "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-5262",
       "legiscan_url": "https://legiscan.com/MI/bill/HB5262/2025",
-      "updated": "2026-12-05T20:01:38.618Z"
+      "updated": "2026-12-06T20:00:58.454Z"
     },
     {
       "bill_number": "HB5278",
@@ -26,7 +26,7 @@
       "committee": "Government Operations",
       "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-5278",
       "legiscan_url": "https://legiscan.com/MI/bill/HB5278/2025",
-      "updated": "2026-12-05T20:01:39.211Z"
+      "updated": "2026-12-06T20:00:59.041Z"
     },
     {
       "bill_number": "HB5279",
@@ -39,7 +39,7 @@
       "committee": "Government Operations",
       "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-5279",
       "legiscan_url": "https://legiscan.com/MI/bill/HB5279/2025",
-      "updated": "2026-12-05T20:01:39.753Z"
+      "updated": "2026-12-06T20:00:59.618Z"
     },
     {
       "bill_number": "HB5280",
@@ -52,7 +52,7 @@
       "committee": "Government Operations",
       "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-5280",
       "legiscan_url": "https://legiscan.com/MI/bill/HB5280/2025",
-      "updated": "2026-12-05T20:01:40.294Z"
+      "updated": "2026-12-06T20:01:00.192Z"
     },
     {
       "bill_number": "HB5456",
@@ -65,7 +65,7 @@
       "committee": "Health Policy",
       "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2026-HB-5456",
       "legiscan_url": "https://legiscan.com/MI/bill/HB5456/2025",
-      "updated": "2026-12-05T20:01:40.862Z"
+      "updated": "2026-12-06T20:01:00.774Z"
     },
     {
       "bill_number": "HB5457",
@@ -78,7 +78,7 @@
       "committee": "Health Policy",
       "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2026-HB-5457",
       "legiscan_url": "https://legiscan.com/MI/bill/HB5457/2025",
-      "updated": "2026-12-05T20:01:41.404Z"
+      "updated": "2026-12-06T20:01:01.350Z"
     },
     {
       "bill_number": "HB4591",
@@ -91,7 +91,7 @@
       "committee": "Health Policy",
       "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-4591",
       "legiscan_url": "https://legiscan.com/MI/bill/HB4591/2025",
-      "updated": "2026-12-05T20:01:41.963Z"
+      "updated": "2026-12-06T20:01:01.964Z"
     },
     {
       "bill_number": "HB4509",
@@ -104,7 +104,7 @@
       "committee": "Health Policy",
       "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-4509",
       "legiscan_url": "https://legiscan.com/MI/bill/HB4509/2025",
-      "updated": "2026-12-05T20:01:42.533Z"
+      "updated": "2026-12-06T20:01:02.553Z"
     },
     {
       "bill_number": "HB4935",
@@ -117,7 +117,7 @@
       "committee": "Health Policy",
       "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-4935",
       "legiscan_url": "https://legiscan.com/MI/bill/HB4935/2025",
-      "updated": "2026-12-05T20:01:43.097Z"
+      "updated": "2026-12-06T20:01:03.146Z"
     },
     {
       "bill_number": "SB1213",
@@ -130,7 +130,7 @@
       "committee": "Housing And Human Services",
       "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2026-SB-1213",
       "legiscan_url": "https://legiscan.com/MI/bill/SB1213/2025",
-      "updated": "2026-12-05T20:01:43.651Z"
+      "updated": "2026-12-06T20:01:03.725Z"
     }
   ]
 }
