@@ -1,56 +1,56 @@
 {
-  "generated": "2026-12-18T17:29:32.503Z",
+  "generated": "2026-12-19T16:41:15.349Z",
   "state": "MI",
   "bills": [
     {
       "bill_number": "HB5262",
       "status_label": "Not found",
-      "updated": "2026-12-18T17:29:32.501Z"
+      "updated": "2026-12-19T16:41:15.345Z"
     },
     {
       "bill_number": "HB5278",
       "status_label": "Not found",
-      "updated": "2026-12-18T17:29:32.503Z"
+      "updated": "2026-12-19T16:41:15.349Z"
     },
     {
       "bill_number": "HB5279",
       "status_label": "Not found",
-      "updated": "2026-12-18T17:29:32.503Z"
+      "updated": "2026-12-19T16:41:15.349Z"
     },
     {
       "bill_number": "HB5280",
       "status_label": "Not found",
-      "updated": "2026-12-18T17:29:32.503Z"
+      "updated": "2026-12-19T16:41:15.349Z"
     },
     {
       "bill_number": "HB5456",
       "status_label": "Not found",
-      "updated": "2026-12-18T17:29:32.503Z"
+      "updated": "2026-12-19T16:41:15.349Z"
     },
     {
       "bill_number": "HB5457",
       "status_label": "Not found",
-      "updated": "2026-12-18T17:29:32.503Z"
+      "updated": "2026-12-19T16:41:15.349Z"
     },
     {
       "bill_number": "HB4591",
       "status_label": "Not found",
-      "updated": "2026-12-18T17:29:32.503Z"
+      "updated": "2026-12-19T16:41:15.349Z"
     },
     {
       "bill_number": "HB4509",
       "status_label": "Not found",
-      "updated": "2026-12-18T17:29:32.503Z"
+      "updated": "2026-12-19T16:41:15.349Z"
     },
     {
       "bill_number": "HB4935",
       "status_label": "Not found",
-      "updated": "2026-12-18T17:29:32.503Z"
+      "updated": "2026-12-19T16:41:15.349Z"
     },
     {
       "bill_number": "SB1213",
       "status_label": "Not found",
-      "updated": "2026-12-18T17:29:32.503Z"
+      "updated": "2026-12-19T16:41:15.349Z"
     }
   ]
 }
