@@ -1,56 +1,136 @@
 {
-  "generated": "2026-12-21T14:41:07.589Z",
+  "generated": "2026-12-21T14:58:44.181Z",
   "state": "MI",
   "bills": [
     {
       "bill_number": "HB5262",
-      "status_label": "Not found",
-      "updated": "2026-12-21T14:41:07.585Z"
+      "title": "Veterans: other; definition for veteran of the uniformed services; create. Amends sec. 1 of 1965 PA 190 (MCL 35.61).",
+      "description": "Veterans: other; definition for veteran of the uniformed services; create. Amends sec. 1 of 1965 PA 190 (MCL 35.61).",
+      "status": 1,
+      "status_label": "Introduced",
+      "last_action_date": "2025-11-13",
+      "last_action": "Bill Electronically Reproduced 11/12/2025",
+      "committee": "Government Operations",
+      "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-5262",
+      "legiscan_url": "https://legiscan.com/MI/bill/HB5262/2025",
+      "updated": "2026-12-21T14:58:38.337Z"
     },
     {
       "bill_number": "HB5278",
-      "status_label": "Not found",
-      "updated": "2026-12-21T14:41:07.588Z"
+      "title": "State: identification cards; individuals who served in the NOAACOC or USPHSCC; include in the definition of veteran. Amends sec. 2 of 1972 PA 222 (MCL 28.292).",
+      "description": "State: identification cards; individuals who served in the NOAACOC or USPHSCC; include in the definition of veteran. Amends sec. 2 of 1972 PA 222 (MCL 28.292).",
+      "status": 1,
+      "status_label": "Introduced",
+      "last_action_date": "2025-11-13",
+      "last_action": "Bill Electronically Reproduced 11/12/2025",
+      "committee": "Government Operations",
+      "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-5278",
+      "legiscan_url": "https://legiscan.com/MI/bill/HB5278/2025",
+      "updated": "2026-12-21T14:58:38.939Z"
     },
     {
       "bill_number": "HB5279",
-      "status_label": "Not found",
-      "updated": "2026-12-21T14:41:07.588Z"
+      "title": "Vehicles: registration plates; individuals who served in the NOAACOC or USPHSCC; include in the definition of veteran and provide special registration plates for. Amends sec. 310 of 1949 PA 300 (MCL 257.310) & adds secs. 803v & 803w.",
+      "description": "Vehicles: registration plates; individuals who served in the NOAACOC or USPHSCC; include in the definition of veteran and provide special registration plates for. Amends sec. 310 of 1949 PA 300 (MCL 257.310) & adds secs. 803v & 803w.",
+      "status": 1,
+      "status_label": "Introduced",
+      "last_action_date": "2025-11-13",
+      "last_action": "Bill Electronically Reproduced 11/12/2025",
+      "committee": "Government Operations",
+      "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-5279",
+      "legiscan_url": "https://legiscan.com/MI/bill/HB5279/2025",
+      "updated": "2026-12-21T14:58:39.534Z"
     },
     {
       "bill_number": "HB5280",
-      "status_label": "Not found",
-      "updated": "2026-12-21T14:41:07.588Z"
+      "title": "Individual income tax: deductions; retirement and pension benefits and student loan forgiveness deductions for certain commissioned officers; provide for. Amends sec. 30 of 1967 PA 281 (MCL 206.30).",
+      "description": "Individual income tax: deductions; retirement and pension benefits and student loan forgiveness deductions for certain commissioned officers; provide for. Amends sec. 30 of 1967 PA 281 (MCL 206.30).",
+      "status": 1,
+      "status_label": "Introduced",
+      "last_action_date": "2025-11-13",
+      "last_action": "Bill Electronically Reproduced 11/12/2025",
+      "committee": "Government Operations",
+      "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-5280",
+      "legiscan_url": "https://legiscan.com/MI/bill/HB5280/2025",
+      "updated": "2026-12-21T14:58:40.127Z"
     },
     {
       "bill_number": "HB5456",
-      "status_label": "Not found",
-      "updated": "2026-12-21T14:41:07.588Z"
+      "title": "Military affairs: other; hyperbaric oxygen treatment pilot program; establish. Creates new act. TIE BAR WITH: HB 5457'26",
+      "description": "Military affairs: other; hyperbaric oxygen treatment pilot program; establish. Creates new act. TIE BAR WITH: HB 5457'26",
+      "status": 2,
+      "status_label": "Engrossed",
+      "last_action_date": "2026-06-23",
+      "last_action": "Referred To Committee On Health Policy",
+      "committee": "Health Policy",
+      "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2026-HB-5456",
+      "legiscan_url": "https://legiscan.com/MI/bill/HB5456/2025",
+      "updated": "2026-12-21T14:58:40.732Z"
     },
     {
       "bill_number": "HB5457",
-      "status_label": "Not found",
-      "updated": "2026-12-21T14:41:07.588Z"
+      "title": "Military affairs: other; hyperbaric oxygen therapy pilot program; establish. Creates new act. TIE BAR WITH: HB 5456'26",
+      "description": "Military affairs: other; hyperbaric oxygen therapy pilot program; establish. Creates new act. TIE BAR WITH: HB 5456'26",
+      "status": 2,
+      "status_label": "Engrossed",
+      "last_action_date": "2026-06-23",
+      "last_action": "Referred To Committee On Health Policy",
+      "committee": "Health Policy",
+      "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2026-HB-5457",
+      "legiscan_url": "https://legiscan.com/MI/bill/HB5457/2025",
+      "updated": "2026-12-21T14:58:41.334Z"
     },
     {
       "bill_number": "HB4591",
-      "status_label": "Not found",
-      "updated": "2026-12-21T14:41:07.589Z"
+      "title": "Health occupations: counselors; professional counselors licensure compact; provide for. Amends sec. 18101 of 1978 PA 368 (MCL 333.18101) & adds secs. 16190a & 18105a.",
+      "description": "Health occupations: counselors; professional counselors licensure compact; provide for. Amends sec. 18101 of 1978 PA 368 (MCL 333.18101) & adds secs. 16190a & 18105a.",
+      "status": 2,
+      "status_label": "Engrossed",
+      "last_action_date": "2025-10-30",
+      "last_action": "Referred To Committee On Health Policy",
+      "committee": "Health Policy",
+      "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-4591",
+      "legiscan_url": "https://legiscan.com/MI/bill/HB4591/2025",
+      "updated": "2026-12-21T14:58:41.928Z"
     },
     {
       "bill_number": "HB4509",
-      "status_label": "Not found",
-      "updated": "2026-12-21T14:41:07.589Z"
+      "title": "Health occupations: audiologists; audiologist and speech language pathologist licensure compact; provide for. Amends secs. 16801 & 17601 of 1978 PA 368 (MCL 333.16801 & 333.17601) & adds secs. 16187, 16804 & 17603a.",
+      "description": "Health occupations: audiologists; audiologist and speech language pathologist licensure compact; provide for. Amends secs. 16801 & 17601 of 1978 PA 368 (MCL 333.16801 & 333.17601) & adds secs. 16187, 16804 & 17603a.",
+      "status": 2,
+      "status_label": "Engrossed",
+      "last_action_date": "2025-10-30",
+      "last_action": "Referred To Committee On Health Policy",
+      "committee": "Health Policy",
+      "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-4509",
+      "legiscan_url": "https://legiscan.com/MI/bill/HB4509/2025",
+      "updated": "2026-12-21T14:58:42.523Z"
     },
     {
       "bill_number": "HB4935",
-      "status_label": "Not found",
-      "updated": "2026-12-21T14:41:07.589Z"
+      "title": "Health occupations: dentists; dentist and dental hygienist compact; enact. Amends sec. 16601 of 1978 PA 368 (MCL 333.16601) & adds secs. 16187b & 16611a.",
+      "description": "Health occupations: dentists; dentist and dental hygienist compact; enact. Amends sec. 16601 of 1978 PA 368 (MCL 333.16601) & adds secs. 16187b & 16611a.",
+      "status": 2,
+      "status_label": "Engrossed",
+      "last_action_date": "2026-05-19",
+      "last_action": "Referred To Committee On Health Policy",
+      "committee": "Health Policy",
+      "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-4935",
+      "legiscan_url": "https://legiscan.com/MI/bill/HB4935/2025",
+      "updated": "2026-12-21T14:58:43.108Z"
     },
     {
       "bill_number": "SB1213",
-      "status_label": "Not found",
-      "updated": "2026-12-21T14:41:07.589Z"
+      "title": "Labor: leave; family and medical leave insurance benefits; provide for. Creates new act.",
+      "description": "Labor: leave; family and medical leave insurance benefits; provide for. Creates new act.",
+      "status": 1,
+      "status_label": "Introduced",
+      "last_action_date": "2026-10-14",
+      "last_action": "Referred To Committee On Housing And Human Services",
+      "committee": "Housing And Human Services",
+      "state_link": "https://legislature.mi.gov/Bills/Bill?ObjectName=2026-SB-1213",
+      "legiscan_url": "https://legiscan.com/MI/bill/SB1213/2025",
+      "updated": "2026-12-21T14:58:43.682Z"
     }
   ]
 }
