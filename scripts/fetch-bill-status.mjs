@@ -7,21 +7,20 @@
 //
 // Requires env var LEGISCAN_API_KEY (set as a GitHub Actions secret).
 //
+// Session selection:
+//   LegiScan getSessionList returns sessions newest-first and may list a
+//   future Regular Session before it convenes. Active-session detection
+//   therefore requires year_start <= currentYear && year_end >= currentYear.
+//   Optional pin (config or env) keeps closeout on a specific session:
+//     lac-config.json  legiscan.session_year_start / session_year_end / session_id
+//     LEGISCAN_SESSION_ID
+//     LEGISCAN_SESSION_YEAR_START / LEGISCAN_SESSION_YEAR_END
+//
 // LegiScan API docs: https://legiscan.com/gaits/documentation/legiscan
 
-const API_KEY = process.env.LEGISCAN_API_KEY;
-
-if (!API_KEY) {
-  console.error("Missing LEGISCAN_API_KEY environment variable.");
-  process.exit(1);
-}
-
-// LegiScan bill IDs change per session, so we look bills up by
-// state + bill number using the getSearch / getBill pattern.
-// getBill accepts either an "id" (LegiScan internal bill id) or
-// a combination that requires a search first. Easiest stable
-// approach: use getMasterListRaw is overkill; instead we use
-// getSearch to resolve bill number -> LegiScan bill id, then getBill.
+import fs from "fs/promises";
+import path from "path";
+import { fileURLToPath, pathToFileURL } from "url";
 
 const STATE = "MI";
 const BILL_NUMBERS = [
@@ -32,10 +31,169 @@ const BILL_NUMBERS = [
 ];
 
 const BASE_URL = "https://api.legiscan.com/";
+const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(SCRIPT_DIR, "..");
 
-async function legiscanGet(op, params) {
+export function normalizeBillNumber(billNumber) {
+  return String(billNumber || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+}
+
+function toInt(value) {
+  if (value === null || value === undefined || value === "") return null;
+  const n = Number(value);
+  return Number.isFinite(n) ? n : null;
+}
+
+function isSpecialSession(session) {
+  return Boolean(toInt(session?.special));
+}
+
+function isRegularSession(session) {
+  if (!session || !session.session_id) return false;
+  if (isSpecialSession(session)) return false;
+  if (session.session_tag && session.session_tag !== "Regular Session") return false;
+  return true;
+}
+
+function sessionYear(session, field) {
+  return toInt(session?.[field]);
+}
+
+function matchesYearPin(session, yearStart, yearEnd) {
+  if (yearStart != null && sessionYear(session, "year_start") !== yearStart) return false;
+  if (yearEnd != null && sessionYear(session, "year_end") !== yearEnd) return false;
+  return true;
+}
+
+function compareSessionsNewestFirst(a, b) {
+  const endDiff = (sessionYear(b, "year_end") ?? 0) - (sessionYear(a, "year_end") ?? 0);
+  if (endDiff) return endDiff;
+  return (sessionYear(b, "year_start") ?? 0) - (sessionYear(a, "year_start") ?? 0);
+}
+
+function preferActiveSession(sessions) {
+  return [...sessions].sort((a, b) => {
+    const prefileDiff = (toInt(a.prefile) ?? 0) - (toInt(b.prefile) ?? 0);
+    if (prefileDiff) return prefileDiff;
+    const priorDiff = (toInt(a.prior) ?? 0) - (toInt(b.prior) ?? 0);
+    if (priorDiff) return priorDiff;
+    const sineDiff = (toInt(a.sine_die) ?? 0) - (toInt(b.sine_die) ?? 0);
+    if (sineDiff) return sineDiff;
+    return compareSessionsNewestFirst(a, b);
+  })[0];
+}
+
+/**
+ * Choose the LegiScan session used to resolve tracked bill numbers.
+ *
+ * Preference order:
+ *   1. Explicit session_id pin
+ *   2. Explicit year_start / year_end pin
+ *   3. Regular session whose [year_start, year_end] contains currentYear
+ *   4. Most recent regular session that has already started
+ */
+export function selectSession(sessions, options = {}) {
+  const list = Array.isArray(sessions) ? sessions.filter(Boolean) : [];
+  if (!list.length) {
+    throw new Error("No sessions returned by LegiScan");
+  }
+
+  const sessionId = toInt(options.sessionId);
+  if (sessionId != null) {
+    const pinned = list.find((s) => toInt(s.session_id) === sessionId);
+    if (!pinned) {
+      throw new Error(`Pinned LegiScan session_id ${sessionId} was not found`);
+    }
+    return pinned;
+  }
+
+  const yearStart = toInt(options.yearStart);
+  const yearEnd = toInt(options.yearEnd);
+  const currentYear = toInt(options.currentYear) ?? new Date().getFullYear();
+  const regular = list.filter(isRegularSession);
+  const pool = regular.length ? regular : list.filter((s) => s.session_id);
+
+  if (yearStart != null || yearEnd != null) {
+    const pinnedYears = pool.filter((s) => matchesYearPin(s, yearStart, yearEnd));
+    if (!pinnedYears.length) {
+      throw new Error(
+        `No LegiScan session matched pinned years` +
+          `${yearStart != null ? ` start=${yearStart}` : ""}` +
+          `${yearEnd != null ? ` end=${yearEnd}` : ""}`
+      );
+    }
+    return preferActiveSession(pinnedYears);
+  }
+
+  const active = pool.filter((s) => {
+    const start = sessionYear(s, "year_start");
+    const end = sessionYear(s, "year_end");
+    return start != null && end != null && start <= currentYear && end >= currentYear;
+  });
+  if (active.length) {
+    return preferActiveSession(active);
+  }
+
+  const started = pool
+    .filter((s) => {
+      const start = sessionYear(s, "year_start");
+      return start != null && start <= currentYear;
+    })
+    .sort(compareSessionsNewestFirst);
+  if (started.length) {
+    return started[0];
+  }
+
+  const newest = [...pool].sort(compareSessionsNewestFirst);
+  if (newest.length) {
+    return newest[0];
+  }
+
+  throw new Error("No usable LegiScan session found");
+}
+
+export function resolveSessionOptions({ env = process.env, config = {} } = {}) {
+  const legiscan = config?.legiscan && typeof config.legiscan === "object" ? config.legiscan : {};
+  return {
+    sessionId: env.LEGISCAN_SESSION_ID || legiscan.session_id || null,
+    yearStart: env.LEGISCAN_SESSION_YEAR_START || legiscan.session_year_start || null,
+    yearEnd: env.LEGISCAN_SESSION_YEAR_END || legiscan.session_year_end || null,
+  };
+}
+
+export function buildBillIdMapFromMasterList(masterList, billNumbers) {
+  const map = {};
+  const entries = Array.isArray(masterList)
+    ? masterList
+    : Object.entries(masterList || {})
+        .filter(([key]) => key !== "session")
+        .map(([, entry]) => entry);
+
+  for (const entry of entries) {
+    if (!entry || !entry.number || entry.bill_id == null) continue;
+    map[normalizeBillNumber(entry.number)] = entry.bill_id;
+  }
+
+  const result = {};
+  for (const billNumber of billNumbers) {
+    result[billNumber] = map[normalizeBillNumber(billNumber)] || null;
+  }
+  return result;
+}
+
+async function loadConfig() {
+  try {
+    const raw = await fs.readFile(path.join(REPO_ROOT, "lac-config.json"), "utf8");
+    return JSON.parse(raw);
+  } catch (err) {
+    console.warn(`Could not read lac-config.json (${err.message}); using automatic session detection.`);
+    return {};
+  }
+}
+
+async function legiscanGet(op, params, apiKey) {
   const url = new URL(BASE_URL);
-  url.searchParams.set("key", API_KEY);
+  url.searchParams.set("key", apiKey);
   url.searchParams.set("op", op);
   for (const [k, v] of Object.entries(params)) {
     url.searchParams.set(k, v);
@@ -51,48 +209,25 @@ async function legiscanGet(op, params) {
   return data;
 }
 
-// Resolve all bill numbers to LegiScan internal bill_ids in one shot via
-// getSessionList (find current MI session) + getMasterListRaw (full bill
-// list for that session, keyed by bill_id with bill_number on each entry).
-async function buildBillIdMap(state, billNumbers) {
-  // 1. Find the current/most recent regular session for the state
-  const sessionData = await legiscanGet("getSessionList", { state });
+async function buildBillIdMap(state, billNumbers, apiKey, sessionOptions) {
+  const sessionData = await legiscanGet("getSessionList", { state }, apiKey);
   const sessions = sessionData.sessions || [];
-  // Prefer the session marked current; fall back to the most recent by year
-  let session = sessions.find((s) => s.session_tag === "Regular Session" && s.session_id && s.year_end >= new Date().getFullYear() && !s.special)
-    || sessions.find((s) => s.year_end >= new Date().getFullYear())
-    || sessions[sessions.length - 1];
+  const session = selectSession(sessions, {
+    ...sessionOptions,
+    currentYear: new Date().getFullYear(),
+  });
 
-  if (!session) {
-    throw new Error(`No session found for state ${state}`);
-  }
+  console.log(
+    `Using session: ${session.session_name} (id ${session.session_id}, ${session.year_start}-${session.year_end})`
+  );
 
-  console.log(`Using session: ${session.session_name} (id ${session.session_id})`);
-
-  // 2. Pull the full master list for that session
-  const masterData = await legiscanGet("getMasterListRaw", { id: session.session_id });
+  const masterData = await legiscanGet("getMasterListRaw", { id: session.session_id }, apiKey);
   const masterList = masterData.masterlist || {};
-
-  // 3. Build a lookup from normalized bill number -> bill_id
-  const map = {};
-  for (const key of Object.keys(masterList)) {
-    if (key === "session") continue;
-    const entry = masterList[key];
-    if (!entry || !entry.number) continue;
-    const normalized = entry.number.replace(/\s+/g, "").toUpperCase();
-    map[normalized] = entry.bill_id;
-  }
-
-  const result = {};
-  for (const billNumber of billNumbers) {
-    const normalized = billNumber.replace(/\s+/g, "").toUpperCase();
-    result[billNumber] = map[normalized] || null;
-  }
-  return result;
+  return buildBillIdMapFromMasterList(masterList, billNumbers);
 }
 
-async function fetchBillDetail(billId) {
-  const data = await legiscanGet("getBill", { id: billId });
+async function fetchBillDetail(billId, apiKey) {
+  const data = await legiscanGet("getBill", { id: billId }, apiKey);
   return data.bill;
 }
 
@@ -126,11 +261,26 @@ function simplifyBill(bill) {
   };
 }
 
-async function main() {
+export async function main() {
+  const apiKey = process.env.LEGISCAN_API_KEY;
+  if (!apiKey) {
+    console.error("Missing LEGISCAN_API_KEY environment variable.");
+    process.exit(1);
+  }
+
+  const config = await loadConfig();
+  const sessionOptions = resolveSessionOptions({ env: process.env, config });
   const results = [];
 
   console.log(`Resolving bill IDs for ${STATE}: ${BILL_NUMBERS.join(", ")}`);
-  const billIdMap = await buildBillIdMap(STATE, BILL_NUMBERS);
+  const billIdMap = await buildBillIdMap(STATE, BILL_NUMBERS, apiKey, sessionOptions);
+
+  const resolvedCount = BILL_NUMBERS.filter((billNumber) => billIdMap[billNumber]).length;
+  if (resolvedCount === 0) {
+    throw new Error(
+      "None of the tracked bills were found in the selected LegiScan session; leaving bills.json unchanged."
+    );
+  }
 
   for (const billNumber of BILL_NUMBERS) {
     try {
@@ -146,7 +296,7 @@ async function main() {
       }
 
       console.log(`Fetching detail for ${billNumber} (id ${billId})...`);
-      const bill = await fetchBillDetail(billId);
+      const bill = await fetchBillDetail(billId, apiKey);
       results.push(simplifyBill(bill));
 
       // Be polite to the API
@@ -168,12 +318,16 @@ async function main() {
     bills: results,
   };
 
-  const fs = await import("fs/promises");
-  await fs.writeFile("bills.json", JSON.stringify(output, null, 2));
+  await fs.writeFile(path.join(REPO_ROOT, "bills.json"), JSON.stringify(output, null, 2));
   console.log("Wrote bills.json");
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+const isDirectRun = process.argv[1]
+  && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+
+if (isDirectRun) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

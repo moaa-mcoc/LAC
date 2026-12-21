@@ -278,6 +278,17 @@ Two independent pieces of automation keep the site's bill information current wi
 
 **2. LegiScan bill status** — a scheduled workflow runs `scripts/fetch-bill-status.mjs`, which queries the LegiScan API and commits the result to `bills.json`. `index.html` reads `bills.json` at startup and renders a **Michigan Bill Tracker** table plus color-coded status badges (Introduced, In Committee, Engrossed, Passed, etc.) next to each bill row. This runs on its own schedule, independent of the RSS monitor above.
 
+The updater looks bills up in one LegiScan session. Active-session detection selects the Regular Session whose `year_start`/`year_end` contain the current calendar year, so a future session listed first by `getSessionList` is ignored. The tracked bills currently belong to Michigan's 2025-2026 session, which is pinned in `lac-config.json`:
+
+```json
+"legiscan": {
+  "session_year_start": 2025,
+  "session_year_end": 2026
+}
+```
+
+To follow a new session, update those years (for 2027-2028: `2027` and `2028`) and the tracked bill numbers in `scripts/fetch-bill-status.mjs`. Optional environment overrides: `LEGISCAN_SESSION_ID`, `LEGISCAN_SESSION_YEAR_START`, `LEGISCAN_SESSION_YEAR_END`. Session-selection tests: `node --test scripts/fetch-bill-status.test.mjs`.
+
 **Actions used:** `actions/checkout@v5` · `actions/github-script@v8` (Node.js 24 compatible)
 
 ---

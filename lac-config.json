@@ -1,4 +1,8 @@
 {
+  "legiscan": {
+    "session_year_start": 2025,
+    "session_year_end": 2026
+  },
   "state_bills": [
     {
       "id": 1,

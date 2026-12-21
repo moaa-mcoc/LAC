@@ -16,6 +16,9 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v5
 
+      - name: Test session selection
+        run: node --test scripts/fetch-bill-status.test.mjs
+
       - name: Fetch bill status from LegiScan
         env:
           LEGISCAN_API_KEY: ${{ secrets.LEGISCAN_API_KEY }}

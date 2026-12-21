@@ -1,0 +1,26 @@
+name: Test bill status updater
+
+on:
+  pull_request:
+    paths:
+      - "scripts/fetch-bill-status.mjs"
+      - "scripts/fetch-bill-status.test.mjs"
+      - "lac-config.json"
+      - ".github/workflows/test-bill-status.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/fetch-bill-status.mjs"
+      - "scripts/fetch-bill-status.test.mjs"
+      - "lac-config.json"
+      - ".github/workflows/test-bill-status.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v5
+
+      - name: Run session-selection tests
+        run: node --test scripts/fetch-bill-status.test.mjs
